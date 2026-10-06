@@ -7,7 +7,7 @@ from .cards import count_rank
 
 def claim_is_impossible(observation: dict, claim: dict) -> bool:
     held = count_rank(observation.get("hand", []), claim.get("claimed_rank"))
-    return int(claim.get("count", 0)) > 4 - held
+    return int(claim.get("count", 0)) > 4 * observation.get("game_config", {}).get("decks", 1) - held
 
 
 def revealed_batch_history(observation: dict) -> list[dict]:
