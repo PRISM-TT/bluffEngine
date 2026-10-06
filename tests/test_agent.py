@@ -18,3 +18,8 @@ def test_agent_lifecycle():
     assert send({"type":"game_over","protocol_version":"1.0","game_id":"g","request_id":"d2","outcome":{}})["type"] == "done"
     proc.stdin.close()
     assert proc.wait(timeout=5) == 0
+
+
+def test_committed_contract_hashes():
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([sys.executable, str(root / "tools/check_contract.py")], check=True)
