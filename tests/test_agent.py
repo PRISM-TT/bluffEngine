@@ -12,9 +12,9 @@ def test_agent_lifecycle():
         proc.stdin.write(json.dumps(value) + "\n")
         proc.stdin.flush()
         return json.loads(proc.stdout.readline())
-    assert send({"type":"initialize","request_id":"d0","game_id":"g"})["type"] == "ready"
+    assert send({"type":"initialize","protocol_version":"1.0","request_id":"d0","game_id":"g","seat":0,"ruleset":"triad-bluff-v1","config":{"max_turns":1000}})["type"] == "ready"
     obs = {"phase":"PLACE","hand":[{"card_ref":"h0","rank":"A"}],"pending_claim":None}
-    assert send({"type":"act","request_id":"d1","observation":obs})["type"] == "action"
-    assert send({"type":"game_over","request_id":"d2","outcome":{}})["type"] == "done"
+    assert send({"type":"act","protocol_version":"1.0","game_id":"g","request_id":"d1","observation":obs})["type"] == "action"
+    assert send({"type":"game_over","protocol_version":"1.0","game_id":"g","request_id":"d2","outcome":{}})["type"] == "done"
     proc.stdin.close()
     assert proc.wait(timeout=5) == 0
