@@ -13,7 +13,7 @@ from pathlib import Path
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--bluff", required=True, help="path to the Bluff evaluator checkout")
+    parser.add_argument("--bluff", default=str(Path(__file__).resolve().parents[1] / "local_evaluator"), help="optional Bluff checkout override (default: bundled evaluator)")
     parser.add_argument("--blocks", type=int, default=1)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--max-turns", type=int, default=300)
@@ -97,8 +97,11 @@ def main() -> None:
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps({"ruleset":"triad-bluff-v1","rows":rows,
-                                       "baseline_tables": baseline_tables, "summary": summary}, indent=2) + "\n")
+                                       "baseline_tables": baseline_tables, "summary": summary,
+                                       "local_evaluator": (json.loads((bluff / "VENDOR.json").read_text()) if (bluff / "VENDOR.json").exists() else None)}, indent=2) + "\n")
     print(args.report)
+    if any(sum(row["fallbacks"].values()) or row["faults"] for row in rows):
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
