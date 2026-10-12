@@ -50,4 +50,4 @@ def run_agent(select_action: SelectAction, on_initialize: Callable[[dict[str, An
             if on_game_over:
                 on_game_over(message, checkpoint)
             _send(protocol.build_done(message["request_id"]))
-            return
+            checkpoint = None
